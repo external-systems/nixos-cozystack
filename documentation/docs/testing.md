@@ -72,7 +72,7 @@ takes over the network (SPEC S15).
 | `isp-hosted-slim` | 22 | 8 GB and 4 GB | 14 minutes, measured |
 | `isp-full-generic` | 106 images and the artifact | 16 GB and 12 GB | about 25 minutes, expected |
 
-VM tests never run in CI or `checks`: they run by hand with `vm-test`,
+VM tests never run in `checks`: they run by hand with `vm-test`,
 on local KVM or the org's remote builder.
 
 ## Finding the image list of a new release

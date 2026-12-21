@@ -152,7 +152,7 @@ its state: tested, untested, or cannot work on NixOS.
 ### S14. Where suites run
 
 The org standard holds until the tests are handed to cozystack: suites
-never run in CI or `checks`. They run with `vm-test --remote` on the
+never run in `checks`. They run with `vm-test --remote` on the
 org's builder, and each pull request records the result. CI keeps the
 cheap checks: the module evaluates for every variant, and every host
 check fires when it should.

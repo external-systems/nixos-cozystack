@@ -43,8 +43,8 @@ devenv up        # live docs on :8981 and slides on :8982
 
 `.github/workflows/ci.yml` is the org standard: it calls the `org-ci`
 workflow in external-systems/pkgs. The branch ruleset is
-`.github/rulesets/default.json`; the required check is
-`ci / flake-check`. Change CI only in pkgs.
+`.github/rulesets/default.json`; the required status is
+`local / flake-check`, posted by `push` after a passed local `check`. Change CI only in pkgs.
 
 ## License
 
