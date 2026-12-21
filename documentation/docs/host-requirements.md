@@ -35,6 +35,8 @@ Nothing needed a change in cozystack.
 - `/opt/cni/bin` and `/etc/cni/net.d` do not exist on NixOS. The charts
   create and fill them, and k3s without flannel reads them.
 - ZFS pools for LINSTOR are not tried.
+- The module will turn these lines into options and into checks: an
+  error when a needed host feature is off ([design](design.md)).
 
 ## `isp-hosted-slim`
 

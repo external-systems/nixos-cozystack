@@ -10,9 +10,10 @@
 side, pinned release data, and hermetic NixOS VM tests that install a
 cozystack release with no internet.
 
-Status: the design and the evidence are written down; the module and the
-test suites are the next pull requests. See the
-[docs](https://nixos-cozystack.external.systems/) and the roadmap there.
+Status: the contract is [SPEC.md](SPEC.md); the design and the evidence
+are written down; the module and the test suites are the next pull
+requests. See the [docs](https://nixos-cozystack.external.systems/) and
+the roadmap there.
 
 ## What it will provide
 

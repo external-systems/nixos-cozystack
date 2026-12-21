@@ -31,14 +31,39 @@ made through the API and the isolation checks green.
 
 Nothing in cozystack changes for this.
 
-## What a suite checks
+The module's `offline` option does steps 3 to 5 ([design](design.md)).
+The suites turn that option on, so they test what a user gets.
+
+## What the suites check
+
+Suites test cozystack's features, not only the install. One feature
+group per file. A tier 1 variant passes only when all of this holds
+(SPEC S13):
 
 - The platform converges: every HelmRelease ready, every Package ready.
 - Tenants through the API; reachability inside a tenant and between
   tenants, both directions.
-- Per variant: a managed app on real storage, a virtual machine, a
-  private network, a LoadBalancer address over BGP.
+- A managed Postgres runs.
+- Full variant: a virtual machine boots and live-migrates, a private
+  network attaches, a LoadBalancer address answers over BGP.
 - The suite asserts that it cannot reach the internet.
+
+The goal in time is every cozystack feature: see
+[coverage](coverage.md).
+
+## What CI checks instead
+
+Cheap and on every pull request:
+
+- the module evaluates for every variant,
+- every host check fires when it should, and stays quiet when it
+  should not.
+
+## Real hardware
+
+Bare-metal runs happen on rented servers, never on the org's builder:
+the full variant loads DRBD and Open vSwitch into the host kernel and
+takes over the network (SPEC S15).
 
 ## Cost
 

@@ -10,6 +10,8 @@ The long-term goal is upstream: the module's core to nixpkgs, the VM
 tests to the cozystack project. Public repo.
 
 ## Layout
+- `SPEC.md`: the contract: scope, the module's shape, releases, tests, the tree, the order of work. Read it before any change; a change that breaks a decision changes it in the same PR.
+- Planned tree (SPEC S16), each part where it will go upstream: `nixos/modules/cozystack/` (the module, nixpkgs only), `nixos/tests/` (one small test), `pkgs/` (cozystack's CLI tools, the pin tool), `releases/<version>/` (manifests and image pins per variant), `vm-tests/` (the hermetic suites).
 - `flake.nix`: consumer-facing inputs (all follow external-systems/pkgs); imports `org-pkgs.flakeModules.default` (treefmt, docs and slides, lock-sync). No dev partition, no `dev/flake.nix`.
 - `flake-parts/`: consumer-facing flake-parts modules, auto-imported (import-tree).
 - `flake-parts/docs.nix`: `docs.*` settings that differ from the org defaults (pkgs' "Docs and slides" page).
@@ -27,6 +29,9 @@ tests to the cozystack project. Public repo.
 - VM tests: `vm-test --list`, `vm-test <name>` (local KVM) or `vm-test <name> --remote` (remote builder). Exit code is the result; logs in `.vm-tests/<name>/`.
 
 ## Rules
+- A variant is never bent (SPEC S2): no dual-stack full variant, no `iaas` on a hosted variant.
+- The module never creates, formats or wipes a disk or a storage pool, never creates tenants or apps, and never configures BGP or an edge (SPEC S5).
+- A new or changed suite updates `documentation/docs/coverage.md` in the same PR.
 - Load the `nix-style` skill before editing any `.nix` file.
 - No dev-only inputs: tooling comes from org-pkgs. A test-only input that must not reach consumers is the rare case for a dev partition (ask first).
 - Work on a branch and open a PR. Never push to `main`; the ruleset requires a PR with a green `ci / flake-check`.
