@@ -57,7 +57,23 @@ Proven on 2026-12-20, one upstream router, two nodes:
 | A hand-written `FRRConfiguration` with `toReceive` | the node learns exactly the allowed prefix |
 | ICMP echo to a LoadBalancer address | no answer, in every case |
 
-Not proven: an upstream on another network, two edge nodes, BFD, IPv6.
+Not proven: an upstream on another network, two edge nodes, BFD.
+
+## IPv6 and the full variant
+
+`isp-full-generic` is IPv4 only, so a Service there never gets an IPv6
+address. Proven on 2026-12-20, as a recipe outside the module:
+
+- A NAT64 translator on each node (Jool in its own network namespace,
+  or tayga) maps a public IPv6 block onto the private IPv4 LoadBalancer
+  addresses. TCP and UDP worked.
+- The block can float: every node announced it over BGP and the router
+  used all paths.
+- **The client's address is lost.** The Service sees the translator.
+
+A workload that needs the real client address over IPv6 needs a
+dual-stack cluster, which means a hosted variant on the user's own CNI
+([design](design.md)).
 
 ## Limits to know
 

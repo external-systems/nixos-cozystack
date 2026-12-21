@@ -10,6 +10,7 @@ _: {
         {"Host requirements" = "host-requirements.md";}
         {Networking = "networking.md";}
         {Testing = "testing.md";}
+        {Coverage = "coverage.md";}
         {Upstreaming = "upstreaming.md";}
         {Roadmap = "roadmap.md";}
       ];

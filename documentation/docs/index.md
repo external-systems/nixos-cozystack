@@ -41,9 +41,11 @@ NixOS unstable, in probes kept in external-systems/clanServices
 
 ## Pages
 
-- [Design](design.md): the layers and what each one owns.
+- [SPEC](https://github.com/external-systems/nixos-cozystack/blob/main/SPEC.md): the decisions, numbered.
+- [Design](design.md): the layers, the variants and the choice between them.
 - [Host requirements](host-requirements.md): what NixOS must add.
 - [Networking](networking.md): the variants' networks and what was measured.
 - [Testing](testing.md): how an air-gapped VM test works.
+- [Coverage](coverage.md): which cozystack features are tested.
 - [Upstreaming](upstreaming.md): the path to nixpkgs and to cozystack.
 - [Roadmap](roadmap.md).
