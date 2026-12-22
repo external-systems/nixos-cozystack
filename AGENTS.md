@@ -9,17 +9,11 @@ service that uses the module lives in external-systems/clanServices.
 The long-term goal is upstream: the module's core to nixpkgs, the VM
 tests to the cozystack project. Public repo.
 
-## Layout
-- `SPEC.md`: the contract: scope, the module's shape, releases, tests, the tree, the order of work. Read it before any change; a change that breaks a decision changes it in the same PR.
-- Planned tree (SPEC S16), each part where it will go upstream: `nixos/modules/cozystack/` (the module, nixpkgs only), `nixos/tests/` (one small test), `pkgs/` (cozystack's CLI tools, the pin tool), `releases/<version>/` (manifests and image pins per variant), `vm-tests/` (the hermetic suites).
-- `flake.nix`: consumer-facing inputs (all follow external-systems/pkgs); imports `org-pkgs.flakeModules.default` (treefmt, docs and slides, lock-sync). No dev partition, no `dev/flake.nix`.
-- `flake-parts/`: consumer-facing flake-parts modules, auto-imported (import-tree).
-- `flake-parts/docs.nix`: `docs.*` settings that differ from the org defaults (pkgs' "Docs and slides" page).
-- `devenv.yaml` + `devenv.lock` + `devenv.nix`: the dev shell. The org shell comes from external-systems/pkgs (`org-pkgs/devenv` in devenv.yaml).
-- `vm-tests/` (from the first suite on): NixOS VM tests, one `nixosLib.runTest` module per file (flakeModules.vmTests from org-pkgs). Built as `legacyPackages.<system>.vmTests.<name>`, never in `checks`.
-- `documentation/`: MkDocs site (`docs/*.md`) and reveal.js deck (`slides/slides.md`). The MkDocs config and the deck's index.html are generated.
-- `.github/workflows/ci.yml`: the org standard CI, calling the org-ci reusable workflow in external-systems/pkgs. On pushes to `main` only: the Pages deploy and the `<major>.<minor>.<commits>` release tag. Nothing runs on a pull request. Change CI only in pkgs, never here. `.github/rulesets/default.json`: the org branch ruleset (required status `local / flake-check`).
-- `.vscode/`: nixd (Nix language server) settings, resolved from this flake's own inputs and `debug` options; nixd and alejandra come from the devenv shell.
+## Where things are
+- `SPEC.md`: the contract (scope, the module's shape, releases, tests, the tree, the order of work). Read it before any change; a change that breaks a decision changes it in the same PR.
+- The tree is planned (SPEC S16), each part where it will go upstream: `nixos/modules/cozystack/` (the module, nixpkgs only), `nixos/tests/` (one small test), `pkgs/` (cozystack's CLI tools, the pin tool), `releases/<version>/` (manifests and image pins per variant), `vm-tests/` (the hermetic suites). A path missing on disk is not built yet.
+- What is known and how: `documentation/docs/` (`design.md`, `host-requirements.md`, `networking.md`, `testing.md`, `coverage.md`, `upstreaming.md`, `roadmap.md`).
+- The standard files (`flake.nix`, `devenv.*`, `documentation/`, `.github/`, `.vscode/`) are the same in every org repo: `references/flake-standard.md` in the external-systems skill. CI changes are pkgs PRs, never made here.
 
 ## Tool loop
 - The shell is devenv. If `DEVENV_ROOT` is unset, run commands with `devenv shell -- <cmd>`.
